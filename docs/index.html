@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ثانوية عامة — تحميل التطبيق</title>
+<meta name="description" content="ثانوية عامة: كل المواد بفيديوهات مرتبة، والتقدم والحفظ يعملان بدون إنترنت.">
+<meta property="og:title" content="ثانوية عامة — تحميل التطبيق">
+<meta property="og:image" content="icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 90% at 50% 0%,#122A6B 0%,#0C1E52 55%,#08163C 100%);color:#FFFFFF;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",serif;display:flex;align-items:center;justify-content:center;padding:28px 18px;min-height:100%}
+.card{width:100%;max-width:420px;text-align:center}
+.icon{width:104px;height:104px;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.4);border:1px solid rgba(157,178,255,.3)}
+h1{font-size:34px;margin:18px 0 2px;color:#FFFFFF;letter-spacing:.5px}
+.tag{font-size:13px;color:#9DB2FF;font-weight:800;margin:0 0 10px}
+.sub{font-size:15px;line-height:1.8;color:#B7C2DC;margin:0 0 26px}
+.btn{display:block;width:100%;padding:17px;border-radius:16px;background:linear-gradient(135deg,#8AA2FF,#5C7BFF);color:#08163C;font-size:19px;font-weight:800;text-decoration:none;box-shadow:0 12px 26px rgba(92,123,255,.3)}
+.meta{margin-top:14px;font-size:14px;color:#B7C2DC;min-height:18px;font-weight:700}
+.meta2{margin-top:3px;font-size:13px;color:#93A0BE;min-height:16px}
+.steps{margin:22px 0 0;padding:14px 16px;border:1px solid rgba(157,178,255,.22);background:rgba(255,255,255,.04);border-radius:14px;font-size:13px;line-height:2;color:#B7C2DC;text-align:right}
+.steps b{color:#9DB2FF;font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="icon" src="icon.png" alt="ثانوية عامة">
+  <h1>ثانوية عامة</h1>
+  <p class="sub">كل المواد بفيديوهات مرتبة مادة مادة — والتقدم والحفظ يعملان بدون إنترنت.</p>
+  <a class="btn" id="dl" href="https://github.com/Elknas010/thanaweya/releases/latest/download/thanaweya.apk">تحميل التطبيق</a>
+  <div class="meta" id="verline">بجيب آخر إصدار...</div>
+  <div class="meta2" id="sizeline"></div>
+  <div class="steps">
+    <b>لو التحميل مفتحش:</b> من الإعدادات فعّل "تثبيت التطبيقات من مصادر غير معروفة" لمرة واحدة، وبعدين افتح الملف وثبّته.
+  </div>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('dl');
+  var MAIN='thanaweya.apk';
+  fetch('https://api.github.com/repos/Elknas010/thanaweya/releases/latest',{cache:'no-store'})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d||!d.tag_name) throw new Error('norel');
+      var as=d.assets||[], page=null, main=null;
+      for(var i=0;i<as.length;i++){
+        if(/-page\.apk$/i.test(as[i].name)) page=as[i];
+        if(as[i].name===MAIN) main=as[i];
+      }
+      if(page&&page.browser_download_url) btn.href=page.browser_download_url;
+      var a=page||main||as[0];
+      var size=a?(a.size/1048576).toFixed(2)+' ميجا':'';
+      document.getElementById('verline').textContent='آخر إصدار: '+(d.tag_name||'');
+      document.getElementById('sizeline').textContent=size?'الحجم: '+size:'';
+    })
+    .catch(function(){ document.getElementById('verline').textContent='اضغط تحميل عشان تجيب آخر إصدار'; });
+})();
+</script>
+<script>
+(function(){
+  try{
+    var K='thdev', id=localStorage.getItem(K);
+    if(!id){
+      id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+      localStorage.setItem(K,id);
+    }
+    var U='https://thanaweya-stats.fox0105030.workers.dev'; if(!U) return;
+    fetch(U+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:id}),keepalive:true})
+      .catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
